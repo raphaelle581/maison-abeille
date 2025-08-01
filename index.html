@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Maison Abeille - Accueil</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <img src="logo.png" alt="Logo" class="logo" />
+            <nav>
+                <a href="#" data-section="accueil">🏠 Accueil</a>
+                <a href="#" data-section="ajout">➕ Ajouter un patient</a>
+                <a href="#" data-section="seances">📋 Séances</a>
+                <a href="#" data-section="stats">📊 Statistiques</a>
+            </nav>
+        </aside>
+        <main>
+            <section id="accueil" class="section active">
+                <h1>Liste des patients</h1>
+                <input type="text" id="search" placeholder="Rechercher par nom ou prénom..." />
+                <ul id="patients-list"></ul>
+            </section>
+            <section id="ajout" class="section">
+                <h1>Ajouter un patient</h1>
+                
+<form id="ajouterPatientForm">
+    <input type="text" placeholder="Nom" required />
+    <input type="text" placeholder="Prénom" required />
+    <input type="date" placeholder="Date de naissance" required />
+    <select id="sexe" required>
+        <option value="">Sexe</option>
+        <option value="F">F</option>
+        <option value="H">H</option>
+    </select>
+    <p id="agePreview"></p>
+    
+<button type="submit" id="submit-seance">Enregistrer la séance</button>
+</form>
+
+            </section>
+            <section id="seances" class="section">
+                <h1>Ajouter une séance</h1>
+                <form id="form-seance">
+    <button type="submit" id="enregistrer-seance">💾 Enregistrer la séance</button>>
+
+<select id="patientSelect" required><option value="">Sélectionner un patient</option></select>
+                    <input type="date" placeholder="Date de la séance" required />
+                    <input type="number" placeholder="Montant total (€)" required />
+                    <select>
+                        <option>Épilation laser</option>
+                        <option>Hair bleaching</option>
+                        <option>Pigmentaire</option>
+                        <option>Vasculaire</option>
+                        <option>Détatouage</option>
+                        <option>Lips bleaching</option>
+                    </select>
+                    <button type="button" id="ajouter-zone-btn">Ajouter une zone</button>
+<div id="zones-container"></div>
+                    </div>
+                    <button type="button" onclick="ajouterZone()">+ Ajouter une zone</button>
+                    
+                <button type="submit" id="submit-seance">Enregistrer la séance</button>
+</form>
+            </section>
+            <section id="stats" class="section">
+<canvas id="statsChart" width="400" height="200"></canvas>
+<div style="margin-top: 1rem;">
+  <button onclick="switchDataset('seances')">📋 Séances</button>
+  <button onclick="switchDataset('montants')">💰 Montants</button>
+</div>
+
+                <h1>Statistiques</h1>
+                <p>Nombre total de patients : <span id="total-patients">0</span></p>
+                <p>Nombre total de séances : <span id="total-seances">0</span></p>
+                <p>Montant généré : <span id="total-montant">0 €</span></p>
+            </section>
+        
+        <section id="dossier" class="section">
+            <h1>Dossier du patient</h1>
+            <div id="dossier-patient"></div>
+        </section>
+        <section id="stats" class="section">
+    <h1>Statistiques</h1>
+    <p>Nombre total de patients : <span id="total-patients">0</span></p>
+    <p>Nombre total de séances : <span id="total-seances">0</span></p>
+    <p>Montant généré : <span id="total-montant">0 €</span></p>
+</section>
+
+        </main>
+        
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+<!-- Removed duplicate stats section --></h1>
+    <p id="stats-summary"></p>
+    <label for="typeFiltre">Filtrer par type :</label>
+    <select id="typeFiltre">
+        <option value="">Tous</option>
+        <option value="épilation laser">épilation laser</option>
+        <option value="pigmentaire">pigmentaire</option>
+        <option value="vasculaire">vasculaire</option>
+        <option value="détatouage">détatouage</option>
+        <option value="lips bleaching">lips bleaching</option>
+    </select>
+    <canvas id="statsChart" width="400" height="200"></canvas>
+</section>
